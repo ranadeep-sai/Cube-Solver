@@ -1,95 +1,312 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <title>Cube Pilot</title>
-  <link rel="stylesheet" href="/style.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+    <meta charset="utf-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color" content="#071426">
+
+    <title>CubePilot — Rubik's Cube Solver</title>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+
+    <!-- App Icon -->
+    <link rel="icon" type="image/png" href="/icon-192.png">
+
+    <!-- Mobile App Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/style.css">
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+
 </head>
+
 <body>
-<header class="topbar">
-  <a class="brand" href="#"><span class="brand-icon">▦</span> Cube Pilot</a>
-  <span class="tag">3×3 SOLVER</span>
-</header>
-<main>
-  <section class="hero">
-    <div class="eyebrow">YOUR PERSONAL CUBE ASSISTANT</div>
-    <h1>Scrambled cube.<br><span>Clear solution.</span></h1>
-    <p>Scan all six sides, verify the colours and watch your cube solve itself in 3D.</p>
-    <div class="progress"><span id="progressFill"></span></div>
-    <div class="progress-label" id="progressLabel">0 of 6 sides captured</div>
-  </section>
 
-  <section class="panel">
-    <div class="section-head">
-      <div><div class="eyebrow">01 / SCAN YOUR CUBE</div><h2>Capture all six faces</h2></div>
-      <button class="text-btn" id="clearBtn">Reset</button>
-    </div>
-    <div class="notice"><b>Photo tip:</b> Photograph one face straight-on. Keep the 3×3 grid centred and well lit. Avoid glare, shadows and tilted images.</div>
-    <div class="face-grid" id="faceGrid"></div>
-    <div class="actions">
-      <button class="btn secondary" id="cameraBtn">Use camera</button>
-      <button class="btn primary" id="detectBtn">Detect colours</button>
-    </div>
-    <div class="camera-wrap hidden" id="cameraWrap">
-      <video id="video" autoplay playsinline></video>
-      <div class="camera-controls">
-        <select id="cameraFace" aria-label="Face to capture">
-          <option value="U">Up (U)</option><option value="R">Right (R)</option><option value="F">Front (F)</option>
-          <option value="D">Down (D)</option><option value="L">Left (L)</option><option value="B">Back (B)</option>
-        </select>
-        <button class="btn primary" id="captureBtn">Capture face</button>
-        <button class="btn secondary" id="closeCameraBtn">Close</button>
-      </div>
-      <p class="muted small">Position one complete face inside the camera view before capturing.</p>
-    </div>
-  </section>
+    <!-- Header -->
+    <header class="topbar">
 
-  <section class="panel hidden" id="verifyPanel">
-    <div class="section-head"><div><div class="eyebrow">02 / VERIFY</div><h2>Check detected colours</h2></div></div>
-    <p class="muted">Tap any sticker to correct its colour. The centre sticker identifies that face.</p>
-    <div id="verifyGrid" class="verify-grid"></div>
-    <button class="btn primary full" id="solveBtn">Solve my cube <span>→</span></button>
-    <div id="status" class="status" role="status"></div>
-  </section>
+        <a class="brand" href="#">
+            <span class="brand-icon">▦</span>
+            CubePilot
+        </a>
 
-  <section class="panel hidden" id="solutionPanel">
-    <div class="section-head"><div><div class="eyebrow">03 / SOLUTION</div><h2>Your solving guide</h2></div><span class="count" id="moveCount"></span></div>
-    <div class="solver-layout">
-      <div class="viewer">
-        <div id="cube3d"></div>
-        <div class="viewer-label">INTERACTIVE 3D CUBE</div>
-        <div class="viewer-controls">
-          <button class="icon-btn" id="rotateLeft" title="Rotate view">↶</button>
-          <button class="icon-btn" id="rotateRight" title="Rotate view">↷</button>
-          <button class="icon-btn" id="resetView" title="Reset view">⌂</button>
+        <span class="tag">3×3 SOLVER</span>
+
+    </header>
+
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <div class="eyebrow">
+                YOUR PERSONAL CUBE ASSISTANT
+            </div>
+
+            <h1>
+                Scrambled cube.<br>
+                <span>Clear solution.</span>
+            </h1>
+
+            <p>
+                Scan all six sides, verify the colours and watch your cube solve itself in 3D.
+            </p>
+
+            <div class="progress">
+                <span id="progressFill"></span>
+            </div>
+
+            <div class="progress-label" id="progressLabel">
+                0 of 6 sides captured
+            </div>
+
+        </section>
+
+
+        <!-- Scan Section -->
+        <section class="panel">
+
+            <div class="section-head">
+
+                <div>
+                    <div class="eyebrow">01 / SCAN YOUR CUBE</div>
+                    <h2>Capture all six faces</h2>
+                </div>
+
+                <button class="text-btn" id="clearBtn">
+                    Reset
+                </button>
+
+            </div>
+
+            <div class="notice">
+                <b>Photo tip:</b>
+                Photograph one face straight-on. Keep the 3×3 grid centred and well lit.
+                Avoid glare, shadows and tilted images.
+            </div>
+
+            <div class="face-grid" id="faceGrid"></div>
+
+            <div class="actions">
+
+                <button class="btn secondary" id="cameraBtn">
+                    Use camera
+                </button>
+
+                <button class="btn primary" id="detectBtn">
+                    Detect colours
+                </button>
+
+            </div>
+
+
+            <!-- Camera Section -->
+            <div class="camera-wrap hidden" id="cameraWrap">
+
+                <video id="video" autoplay playsinline></video>
+
+                <div class="camera-controls">
+
+                    <select id="cameraFace" aria-label="Face to capture">
+
+                        <option value="U">Up (U)</option>
+                        <option value="R">Right (R)</option>
+                        <option value="F">Front (F)</option>
+                        <option value="D">Down (D)</option>
+                        <option value="L">Left (L)</option>
+                        <option value="B">Back (B)</option>
+
+                    </select>
+
+                    <button class="btn primary" id="captureBtn">
+                        Capture face
+                    </button>
+
+                    <button class="btn secondary" id="closeCameraBtn">
+                        Close
+                    </button>
+
+                </div>
+
+                <p class="muted small">
+                    Position one complete face inside the camera view before capturing.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Verification Section -->
+        <section class="panel hidden" id="verifyPanel">
+
+            <div class="section-head">
+
+                <div>
+                    <div class="eyebrow">02 / VERIFY</div>
+                    <h2>Check detected colours</h2>
+                </div>
+
+            </div>
+
+            <p class="muted">
+                Tap any sticker to correct its colour.
+                The centre sticker identifies that face.
+            </p>
+
+            <div id="verifyGrid" class="verify-grid"></div>
+
+            <button class="btn primary full" id="solveBtn">
+                Solve my cube <span>→</span>
+            </button>
+
+            <div id="status" class="status" role="status"></div>
+
+        </section>
+
+
+        <!-- Solution Section -->
+        <section class="panel hidden" id="solutionPanel">
+
+            <div class="section-head">
+
+                <div>
+                    <div class="eyebrow">03 / SOLUTION</div>
+                    <h2>Your solving guide</h2>
+                </div>
+
+                <span class="count" id="moveCount"></span>
+
+            </div>
+
+
+            <div class="solver-layout">
+
+                <!-- 3D Cube Viewer -->
+                <div class="viewer">
+
+                    <div id="cube3d"></div>
+
+                    <div class="viewer-label">
+                        INTERACTIVE 3D CUBE
+                    </div>
+
+                    <div class="viewer-controls">
+
+                        <button class="icon-btn" id="rotateLeft" title="Rotate view">
+                            ↶
+                        </button>
+
+                        <button class="icon-btn" id="rotateRight" title="Rotate view">
+                            ↷
+                        </button>
+
+                        <button class="icon-btn" id="resetView" title="Reset view">
+                            ⌂
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Move Information -->
+                <div class="move-info">
+
+                    <div class="current-move-label">
+                        CURRENT MOVE
+                    </div>
+
+                    <div class="current-move" id="currentMove">
+                        Ready
+                    </div>
+
+                    <p id="moveExplanation">
+                        Press play to see the solution.
+                    </p>
+
+                    <div class="move-buttons">
+
+                        <button class="btn secondary" id="prevBtn">
+                            ← Previous
+                        </button>
+
+                        <button class="btn primary" id="playBtn">
+                            ▶ Play
+                        </button>
+
+                        <button class="btn secondary" id="nextBtn">
+                            Next →
+                        </button>
+
+                    </div>
+
+                    <div class="step-counter" id="stepCounter">
+                        Move 0 of 0
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <h3 class="subheading">
+                Move sequence
+            </h3>
+
+            <div class="move-list" id="moveList"></div>
+
+            <p class="muted small">
+                Notation: R = right face clockwise, U = upper face clockwise,
+                F = front face clockwise. An apostrophe (') means counter-clockwise;
+                2 means a half-turn.
+            </p>
+
+            <button class="btn secondary full" id="scanAgainBtn">
+                Scan another cube
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+        CubePilot · Built for learning and solving
+    </footer>
+
+
+    <!-- Camera Error Modal -->
+    <div class="modal hidden" id="cameraPermission">
+
+        <div class="modal-card">
+
+            <h3>Camera unavailable</h3>
+
+            <p id="cameraError"></p>
+
+            <button class="btn primary full" id="cameraErrorClose">
+                Okay
+            </button>
+
         </div>
-      </div>
-      <div class="move-info">
-        <div class="current-move-label">CURRENT MOVE</div>
-        <div class="current-move" id="currentMove">Ready</div>
-        <p id="moveExplanation">Press play to see the solution.</p>
-        <div class="move-buttons">
-          <button class="btn secondary" id="prevBtn">← Previous</button>
-          <button class="btn primary" id="playBtn">▶ Play</button>
-          <button class="btn secondary" id="nextBtn">Next →</button>
-        </div>
-        <div class="step-counter" id="stepCounter">Move 0 of 0</div>
-      </div>
+
     </div>
-    <h3 class="subheading">Move sequence</h3>
-    <div class="move-list" id="moveList"></div>
-    <p class="muted small">Notation: R = right face clockwise, U = upper face clockwise, F = front face clockwise. An apostrophe (') means counter-clockwise; 2 means a half-turn.</p>
-    <button class="btn secondary full" id="scanAgainBtn">Scan another cube</button>
-  </section>
-</main>
 
-<footer>CubePilot · Built for learning and solving</footer>
 
-<div class="modal hidden" id="cameraPermission">
-  <div class="modal-card"><h3>Camera unavailable</h3><p id="cameraError"></p><button class="btn primary full" id="cameraErrorClose">Okay</button></div>
-</div><script src="/app.js"></script>
+    <!-- JavaScript -->
+    <script src="/app.js"></script>
+
 </body>
+
 </html>
