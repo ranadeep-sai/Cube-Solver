@@ -1,2 +1,0 @@
-Flask>=3.0
-kociemba>=1.2.1
