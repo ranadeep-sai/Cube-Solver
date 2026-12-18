@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cube Pilot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header><h1>🧩 Cube Pilot</h1></header>
+<main>
+  <section id="step-upload" class="card">
+    <h2>1 · Upload six photos</h2>
+    <p class="hint">Photograph every face of the scrambled cube in even light. Any order and any angle is fine. No cropping needed.</p>
+    <div id="dropzone" class="dropzone">
+      <p>Drag photos here, or</p>
+      <div class="row center">
+        <button id="pick" type="button">Choose photos</button>
+        <button id="snap" type="button" class="ghost">Take photo</button>
+      </div>
+    </div>
+    <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+    <input id="cam-input" type="file" accept="image/*" capture="environment" hidden>
+    <div id="tiles" class="tiles"></div>
+    <p id="upload-status" class="hint"></p>
+    <div class="row">
+      <button id="to-verify" type="button" disabled>Next: check detection</button>
+      <button id="scramble" type="button" class="ghost">Random scramble</button>
+    </div>
+  </section>
+
+  <section id="step-verify" class="card" hidden>
+    <h2>2 · Verify the reconstruction</h2>
+    <p class="hint">Orange outlines mark low-confidence stickers. Tap a sticker to change its colour. Centres are fixed.</p>
+    <div id="editor" class="editor"></div>
+    <div class="row">
+      <button id="retake" type="button" class="ghost">Retake photos</button>
+      <button id="confirm" type="button">Confirm cube</button>
+    </div>
+  </section>
+
+  <section id="step-solve" class="card" hidden>
+    <h2>3 · Follow the solution</h2>
+    <div class="stats">
+      <span>Moves <b id="done">0</b> / <b id="total">0</b></span>
+      <span>Timer <b id="timer">0:00</b></span>
+      <button id="copy" type="button" class="ghost">Copy</button>
+    </div>
+    <p id="solution" class="solution"></p>
+    <div id="cube" class="cube-view"></div>
+    <div class="move"><span id="notation">–</span><p id="explain">Press Play or Next to begin.</p></div>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="row controls">
+      <button id="restart" type="button" class="ghost">Restart</button>
+      <button id="prev" type="button" class="ghost">◀ Prev</button>
+      <button id="play" type="button">Play</button>
+      <button id="next" type="button">Next ▶</button>
+    </div>
+    <label class="hint">Animation speed
+      <select id="speed">
+        <option value="0.5">0.5×</option>
+        <option value="1" selected>1×</option>
+        <option value="2">2×</option>
+        <option value="4">4×</option>
+      </select>
+    </label>
+    <button id="new" type="button" class="ghost full">Solve another cube</button>
+  </section>
+</main>
+<div id="toast" class="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="{{ url_for('static', filename='js/cube3d.js') }}"></script>
+<script src="{{ url_for('static', filename='js/solver.js') }}"></script>
+<script src="{{ url_for('static', filename='js/image-upload.js') }}"></script>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
